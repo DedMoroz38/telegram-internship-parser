@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Internship {
+  id          String   @id @default(cuid())
+  source      String   // e.g., "github-simplify-jobs"
+  category    String   // e.g., "Summer2026-Internships"
+  company     String
+  role        String
+  locations   String   // JSON array of locations as string
+  applyUrls   String   // JSON array of URLs as string
+  ageLabel    String?  // e.g., "New", "30+ days old"
+  fingerprint String   @unique // hash of stable fields (company, role, locations)
+  contentHash String   // hash of full row content
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @updatedAt
+
+  @@map("internships")
+}
